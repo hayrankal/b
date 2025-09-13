@@ -1,0 +1,12 @@
+local acceptTrade = game:GetService("ReplicatedStorage").Trade.AcceptTrade
+local updateTrade = game:GetService("ReplicatedStorage").Trade.UpdateTrade
+
+updateTrade.OnClientEvent:Connect(function(number)
+
+if number.LastOffer then 
+  while true do 
+    acceptTrade:FireServer(game.PlaceId * 3, number.LastOffer)
+  task.wait(0.5)
+        end 
+    end
+end)
